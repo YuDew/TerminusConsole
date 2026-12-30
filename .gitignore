@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode / Swift
+build*/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.ipa
+
+# Python
+__pycache__/
+*.py[cod]

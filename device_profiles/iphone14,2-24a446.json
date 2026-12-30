@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "status": "runtime-validated",
+  "machine": "iPhone14,2",
+  "build": "24A446",
+  "kernel_sha256": "d99b7719ad4b367db264a7682806aecaf6e0621c6761d07325a58337319d4238",
+  "ane_interface": "com.apple.driver.AppleH11ANEInterface",
+  "addresses": {
+    "static_kernel_base": "0xfffffff00700c000",
+    "image_size": "0x3f40000",
+    "text_exec_base": "0xfffffff00a1ac000",
+    "text_exec_probe_size": "0x100000",
+    "host_vm_info64_control_base": "0xfffffff00acec0f0",
+    "host_vm_info64_data_base": "0xfffffff00ad7a650",
+    "host_vm_info64_size": "0x1a0",
+    "bulk_read_control_base": "0xfffffff00acec1e0",
+    "bulk_read_data_base": "0xfffffff00ad7a8ec",
+    "bulk_read_ack_control_base": "0xfffffff00acec118",
+    "bulk_read_ack_data_base": "0xfffffff00ad7a7f0",
+    "trace_ring_base": "0xfffffff00af0c280",
+    "trace_ring_counter": "0xfffffff00af24280",
+    "scratch_base": "0xfffffff00af21280",
+    "scratch_size": "0x3000"
+  },
+  "evidence": {
+    "kernelcache_member": "kernelcache.release.iphone14",
+    "kernelcache_source": "iPhone14,2_27.0.1_24A446_Restore.ipsw",
+    "kernelcache_raw_sha256": "d99b7719ad4b367db264a7682806aecaf6e0621c6761d07325a58337319d4238",
+    "sibling": "iPhone14,3/24A446 uses the same kernelcache.release.iphone14 member and identical raw kernel SHA-256",
+    "host_stats_signature": "0xfffffff00a1f4a48",
+    "host_stats_variant": "umull",
+    "graphics_data_base": "0xfffffff00af07858",
+    "graphics_data_size": "0x1ca48",
+    "trace_ring_offset": "0x4a28",
+    "trace_counter_offset": "0x1ca28",
+    "scratch_derivation": "final 0x3000 bytes of the graphics trace ring (trace_ring_counter - 0x3000)",
+    "hwx_cpu_subtype": 5,
+    "read_sink_planes": [
+      237,
+      238
+    ],
+    "read_context_planes": [
+      251,
+      252
+    ],
+    "write_max_sink_planes": [
+      93,
+      94
+    ],
+    "zero_sink_planes": [
+      105,
+      106
+    ],
+    "zero_redirect_planes": [
+      103,
+      104
+    ],
+    "zero_map_count": 2,
+    "read_post_object_link_offset": "0x2710",
+    "exact_bind_vector_offset": "0x160",
+    "bulk_flavor_3_table_index": 7,
+    "bulk_flavor_5_table_index": 2,
+    "host_cache_counts": {
+      "bulk": 4,
+      "host_vm_info64": 104,
+      "read_ack": 12
+    },
+    "validation": {
+      "status": "KRW PROOF PASS on iPhone14,2; RemoteCall and overlay PASS",
+      "date": "2026-12-26T22:48:00+08:00",
+      "kaslr_slide": "0x3edb0000",
+      "runtime_base": "0xfffffff045dbc000",
+      "capabilities": "0xbff",
+      "init": "KRW_API INIT ready",
+      "proof": "KRW PROOF PASS total_ms=98997",
+      "read": "KRW_API kreadbuf PASS",
+      "write": "KWRITE PASS target=0xfffffff049cd3a93 size=0xd unaligned=1 cross_qword=1 neighbors=preserved restore=exact",
+      "probe": "KRW_API PROBE PASS",
+      "scope": "mapped kernel read/write/restore with the exact-build kernelcache; RemoteCall validated in the separate 1.4 run"
+    }
+  },
+  "runtime_validated": true,
+  "templates_validated": true,
+  "remotecall": {
+    "target": "RCDemoTargetX1Phone24A446",
+    "duo_target": "KRWDuoRemoteCallTarget24A446H18Phone14",
+    "allproc": "0 (not resolved; use the PID hash path and pass --rc-target-pid)",
+    "pid_hash_descriptor": "0xfffffff00adb41f8",
+    "platform_task_policy": "0 (unresolved); bypass skipped",
+    "proc_pid_hash_link": "0xa0",
+    "proc_pid": "0x60",
+    "proc_name": "0x55c (p_comm); 32-byte p_name at 0x56d",
+    "proc_task": "0x768 (verified on iPhone14,2; proc_ro->pr_task resolves to proc+0x768 on this build)",
+    "task_threads": "0x50",
+    "task_itk_space": "0x310",
+    "task_exc_guard": "0x614",
+    "thread_control_port": "0x448",
+    "thread_t_tro": "0x410",
+    "thread_task_threads": "0x400",
+    "thread_mutex_lck_mtx_data": "0x438",
+    "thread_ctid": "0x4e8",
+    "thread_ipc_active": "0x42b",
+    "thread_ast": "0x42c",
+    "thread_size": "0x5d0",
+    "thread_zone_element_size": "0x7d0",
+    "thread_mach_exc": [
+      "0x3b0",
+      "0x3b4",
+      "0x3b8",
+      "0x3c0"
+    ],
+    "thread_ro_task": "0x28",
+    "thread_options": "0xc8",
+    "thread_machine_flags": "0x100",
+    "thread_machine_kstackptr": "0x150",
+    "thread_machine_cpu_data": "0x1b8",
+    "status": "RemoteCall milestone validated: getpid=37 (SpringBoard), overlay window PASS, animation_keys count=2 hidden=0",
+    "note": "39-bit old kernel VA layout: mask 0x7fffffffff, sign 0x4000000000. The exact kernelcache.release.iphone14 image contains identical code at the pid-hash, thread-create, t_tro, guard AST and lck_mtx sites as the other 24A446 fileset builds, while the data addresses above are derived from the iPhone14,2 IPSW itself.",
+    "overlay_session_note": "The overlay keeps the bulk read session open across exception replies on iPhone14,2. Each thread_options write therefore uses krw_kwrite64_observed with readback-verified immediate unload instead of the 1.5 s exact-write visibility timeout; the overlay phase from BULK_SESSION opened to overlay=PASS took about 2.07 s.",
+    "validation": {
+      "date": "2026-12-26T23:28:49+08:00",
+      "build": "Demo 1.4 (5)",
+      "kaslr_slide": "0x30524000",
+      "runtime_base": "0xfffffff037530000",
+      "result": "RC DUO PASS function=remote-call pid=37 thread=0xffffffe3cc37f0e0 restore=state,fields,task-guard handler=retained",
+      "getpid": "RC DUO RESULT function=getpid value=37 expected=37",
+      "overlay": "RC DUO CALL overlay=PASS window=0x0000007637347800 image_view=0x0000007643c98f00 restore=outer-run-loop",
+      "animation": "RC DUO OVERLAY animation_keys=0x000000763f4d0ee0 count=2 hidden=0",
+      "restore": "RC DUO RESTORE fields=exact state=no-ptrauth-first-exception handler=retained verified=1 repeat_exception=0",
+      "reboot": "target_handler_retained=1 reason=threads-ro-rotated reboot_required=1"
+    }
+  },
+  "templates": [
+    {
+      "name": "read_template",
+      "sha256": "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+      "size": 65536
+    },
+    {
+      "name": "write_max_template",
+      "sha256": "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+      "size": 81920
+    },
+    {
+      "name": "write_exact6_template",
+      "sha256": "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+      "size": 81920
+    },
+    {
+      "name": "zero_h18_template",
+      "sha256": "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
+      "size": 81920
+    }
+  ]
+}
